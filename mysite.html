@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ігровий хаб | Masik52xd</title>
+    <!-- Підключаємо іконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;700&display=swap');
+
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #e94560;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #e94560;
+            margin: 0;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            color: #b0c4de;
+            margin-bottom: 25px;
+        }
+
+        .social-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 1.8em;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #e94560;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            margin: 0 0 15px 0;
+            font-family: 'Orbitron', sans-serif;
+            color: #e94560;
+            font-size: 1.5em;
+        }
+
+        .project-card p {
+            font-size: 1em;
+            line-height: 1.6;
+            margin: 0 0 25px 0;
+            flex-grow: 1;
+        }
+        
+        .project-card a {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            color: #ffffff;
+            background-color: #e94560;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-card a:hover {
+            background-color: #c7344e;
+        }
+        
+        /* --- НОВИЙ СТИЛЬ ДЛЯ ПРИМІТКИ --- */
+        .rework-note {
+            font-size: 0.9em !important;
+            font-style: italic;
+            color: #ffc107; /* Жовтий колір для привернення уваги */
+            margin-bottom: 25px;
+        }
+
+        .paused-section {
+            margin-top: 60px;
+        }
+        
+        .paused-card {
+            background-color: #2c2c44;
+            border-color: #444;
+        }
+        
+        .paused-card h3 {
+            color: #aaa;
+        }
+        
+        .paused-card a {
+            background-color: #666;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Masik52xd</h1>
+            <p>Мої ігрові проєкти</p>
+            
+            <div class="social-links">
+                <!-- Замініть # на ваші посилання -->
+                <a href="https://github.com/masik52xd" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://t.me/ImMasiK" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://discord.gg/DNbV8uCynp" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+        </header>
+
+        <main>
+            <h2>Основні проєкти</h2>
+            <div class="projects-grid">
+                <!-- Проєкт MakeIt -->
+                <div class="project-card">
+                    <div>
+                        <h3>MakeIt</h3>
+                        <p>Вітальний сайт для ігрової платформи. Створений, щоб допомогти новим гравцям швидко розібратись і почати змагатись у турнірах.</p>
+                    </div>
+                    <a href="https://masik52xd.github.io/makeithavoc/" target="_blank">Перейти на сайт</a>
+                </div>
+
+                <!-- Проєкт Havoc.gg -->
+                <div class="project-card">
+                    <div>
+                        <h3>Havoc.gg</h3>
+                        <p>Сайт зі статистикою та новинами для гри Havoc. Тут можна знайти результати матчів, інформацію про гравців та команди.</p>
+                        <!-- ПРИМІТКА ПРО ПЕРЕРОБКУ -->
+                        <p class="rework-note"><strong>Примітка:</strong> сайт зараз на повній переробці для покращення функціоналу.</p>
+                    </div>
+                    <a href="https://masik52xd.github.io/Havoc.gg/" target="_blank">Перейти на сайт</a>
+                </div>
+            </div>
+
+            <div class="paused-section">
+                <h2>На паузі</h2>
+                <div class="projects-grid">
+                     <!-- Проєкт Random Countries -->
+                    <div class="project-card paused-card">
+                        <div>
+                            <h3>Random Countries</h3>
+                            <p>Невеликий експериментальний проєкт для розваги. Генерує випадкову країну. Зараз тимчасово не розробляється.</p>
+                        </div>
+                        <a href="https://masik52xd.github.io/RandomCountry/" target="_blank">Перейти на сайт</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
