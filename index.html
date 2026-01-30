@@ -3,200 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ігровий хаб | Masik52xd</title>
-    <!-- Підключаємо іконки Font Awesome -->
+    <title>Masik52xd | Digital Hub</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@700&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --primary: #ff4d6d;
+            --accent: #00d2ff;
+        }
+
+        * { box-sizing: border-box; }
 
         body {
-            background-color: #1a1a2e;
-            color: #e0e0e0;
-            font-family: 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
             margin: 0;
             padding: 40px 20px;
             display: flex;
             justify-content: center;
-            align-items: center;
             min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        .container {
-            max-width: 900px;
-            width: 100%;
+        /* Анімований Liquid Background */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.6;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
         }
+
+        .blob-1 { background: #4e00c2; top: -10%; left: -10%; }
+        .blob-2 { background: #ff0055; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .blob-3 { background: #00d2ff; top: 40%; left: 30%; animation-delay: -10s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 100px) scale(1.2); }
+        }
+
+        .container { max-width: 1100px; width: 100%; }
+
+        header { text-align: center; margin-bottom: 80px; }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            color: #e94560;
-            font-size: 2.5em;
-            text-shadow: 0 0 10px #e94560;
+            font-size: clamp(2.5rem, 8vw, 4rem);
             margin: 0;
-        }
-        
-        header p {
-            font-size: 1.2em;
-            color: #b0c4de;
-            margin-bottom: 25px;
-        }
-
-        .social-links a {
-            color: #b0c4de;
-            text-decoration: none;
-            font-size: 1.8em;
-            margin: 0 15px;
-            transition: color 0.3s ease;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            cursor: pointer;
         }
 
-        .social-links a:hover {
-            color: #e94560;
+        /* Стиль тегів */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
         }
 
-        h2 {
-            font-family: 'Orbitron', sans-serif;
-            color: #fff;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 1.8em;
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.8);
         }
 
+        /* Liquid Glass Картки */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
         }
 
         .project-card {
-            background-color: #16213e;
-            border: 1px solid #0f3460;
-            border-radius: 10px;
-            padding: 25px;
+            background: var(--glass);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 35px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s ease;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: scale(1.02) translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
         }
 
-        .project-card h3 {
-            margin: 0 0 15px 0;
-            font-family: 'Orbitron', sans-serif;
-            color: #e94560;
-            font-size: 1.5em;
+        h3 {
+            font-size: 1.8rem;
+            margin: 0 0 5px 0;
+            font-weight: 700;
         }
 
-        .project-card p {
-            font-size: 1em;
+        p {
+            color: rgba(255, 255, 255, 0.7);
             line-height: 1.6;
-            margin: 0 0 25px 0;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
             flex-grow: 1;
         }
-        
-        .project-card a {
-            display: block;
+
+        .btn {
+            background: #fff;
+            color: #000;
             text-decoration: none;
+            padding: 14px;
+            border-radius: 18px;
             text-align: center;
-            color: #ffffff;
-            background-color: #e94560;
-            padding: 12px 20px;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
+            font-weight: 700;
+            transition: 0.3s;
+            display: block;
         }
 
-        .project-card a:hover {
-            background-color: #c7344e;
-        }
-        
-        /* --- НОВИЙ СТИЛЬ ДЛЯ ПРИМІТКИ --- */
-        .rework-note {
-            font-size: 0.9em !important;
-            font-style: italic;
-            color: #ffc107; /* Жовтий колір для привернення уваги */
-            margin-bottom: 25px;
+        .btn:hover {
+            transform: scale(0.98);
+            opacity: 0.9;
         }
 
-        .paused-section {
-            margin-top: 60px;
-        }
-        
-        .paused-card {
-            background-color: #2c2c44;
-            border-color: #444;
-        }
-        
-        .paused-card h3 {
-            color: #aaa;
-        }
-        
-        .paused-card a {
-            background-color: #666;
-        }
+        /* Особливі статуси */
+        .status-rework { color: #ffcc00; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; display: block; }
+        .disclaimer { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-top: 15px; }
 
+        /* Easter Eggs */
+        .police-mode { animation: flash 0.3s infinite; }
+        @keyframes flash { 0% { background: #200; } 50% { background: #002; } 100% { background: #200; } }
+        
+        .party-mode { filter: hue-rotate(360deg); transition: 10s linear; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .project-card { padding: 25px; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container" id="main-content">
         <header>
-            <h1>Masik52xd</h1>
-            <p>Мої ігрові проєкти</p>
-            
-            <div class="social-links">
-                <!-- Замініть # на ваші посилання -->
-                <a href="https://github.com/masik52xd" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://t.me/ImMasiK" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
-                <a href="https://discord.gg/DNbV8uCynp" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <h1 id="logo">Masik52xd</h1>
+            <div style="margin-top: 20px;">
+                <a href="https://github.com/masik52xd" target="_blank" style="color:white; margin:0 15px; font-size:1.5rem;"><i class="fab fa-github"></i></a>
+                <a href="https://t.me/ImMasiK" target="_blank" style="color:white; margin:0 15px; font-size:1.5rem;"><i class="fab fa-telegram"></i></a>
+                <a href="https://discord.gg/DNbV8uCynp" target="_blank" style="color:white; margin:0 15px; font-size:1.5rem;"><i class="fab fa-discord"></i></a>
             </div>
         </header>
 
         <main>
-            <h2>Основні проєкти</h2>
             <div class="projects-grid">
-                <!-- Проєкт MakeIt -->
+                
+                <!-- SOMAF1X -->
                 <div class="project-card">
-                    <div>
-                        <h3>MakeIt</h3>
-                        <p>Вітальний сайт для ігрової платформи. Створений, щоб допомогти новим гравцям швидко розібратись і почати змагатись у турнірах.</p>
+                    <h3>SOMAF1X</h3>
+                    <div class="tags-container">
+                        <span class="tag">Launcher</span>
+                        <span class="tag">Open-Source</span>
+                        <span class="tag">Ely.by</span>
                     </div>
-                    <a href="https://masik52xd.github.io/makeithavoc/" target="_blank">Перейти на сайт</a>
+                    <p>Найлегший спосіб грати. Підтримка Ely.by та унікальний дизайн. Створено з любов'ю для спільноти somaf1x.</p>
+                    <a href="https://masik52xd.github.io/s0maf1x-launcher-site/" class="btn" target="_blank">Відкрити</a>
+                    <div class="disclaimer">Not affiliated with Mojang.</div>
                 </div>
 
-                <!-- Проєкт Havoc.gg -->
+                <!-- Broadcast Suite -->
                 <div class="project-card">
-                    <div>
-                        <h3>Havoc.gg</h3>
-                        <p>Сайт зі статистикою та новинами для гри Havoc. Тут можна знайти результати матчів, інформацію про гравців та команди.</p>
-                        <!-- ПРИМІТКА ПРО ПЕРЕРОБКУ -->
-                        <p class="rework-note"><strong>Примітка:</strong> сайт зараз на повній переробці для покращення функціоналу.</p>
+                    <h3>Broadcast Suite</h3>
+                    <div class="tags-container">
+                        <span class="tag">Esports</span>
+                        <span class="tag">Production</span>
+                        <span class="tag">Free</span>
                     </div>
-                    <a href="https://masik52xd.github.io/Havoc.gg/" target="_blank">Перейти на сайт</a>
+                    <p>An initiative to democratize esports production. High-quality graphics for every independent organizer without thousand-dollar budgets.</p>
+                    <a href="https://masik52xd.github.io/Broadcast-suite/" class="btn" target="_blank">Спробувати</a>
                 </div>
-            </div>
 
-            <div class="paused-section">
-                <h2>На паузі</h2>
-                <div class="projects-grid">
-                     <!-- Проєкт Random Countries -->
-                    <div class="project-card paused-card">
-                        <div>
-                            <h3>Random Countries</h3>
-                            <p>Невеликий експериментальний проєкт для розваги. Генерує випадкову країну. Зараз тимчасово не розробляється.</p>
-                        </div>
-                        <a href="https://masik52xd.github.io/RandomCountry/" target="_blank">Перейти на сайт</a>
+                <!-- MakeIt -->
+                <div class="project-card">
+                    <h3>MakeIt</h3>
+                    <div class="tags-container">
+                        <span class="tag">Hub</span>
+                        <span class="tag">Havoc</span>
+                        <span class="tag">Onboarding</span>
                     </div>
+                    <p>Твій вхідний квиток у світ Havoc. Платформа для швидкого старту та навчання нових гравців.</p>
+                    <a href="https://masik52xd.github.io/makeithavoc/" class="btn" target="_blank">Перейти</a>
                 </div>
+
+                <!-- Havoc.gg -->
+                <div class="project-card">
+                    <h3>Havoc.gg</h3>
+                    <div class="tags-container">
+                        <span class="tag">Stats</span>
+                        <span class="tag">News</span>
+                        <span class="tag">In Progress</span>
+                    </div>
+                    <span class="status-rework">⚒️ НА ПОВНІЙ ПЕРЕРОБЦІ</span>
+                    <p>Центральна екосистема для відстеження статистики, матчів та новин гри Havoc.</p>
+                    <a href="https://masik52xd.github.io/Havoc.gg/" class="btn" target="_blank">Перейти</a>
+                </div>
+
+                <!-- Random Countries -->
+                <div class="project-card" style="opacity: 0.5;">
+                    <h3>Random Countries</h3>
+                    <div class="tags-container">
+                        <span class="tag">Experimental</span>
+                        <span class="tag">Archived</span>
+                    </div>
+                    <p>Генератор випадкових країн. Тимчасово на паузі, але все ще функціонує.</p>
+                    <a href="https://masik52xd.github.io/RandomCountry/" class="btn" style="background: rgba(255,255,255,0.2); color: white;" target="_blank">Архів</a>
+                </div>
+
             </div>
         </main>
     </div>
 
+    <script>
+        // Пасхалка 1: Police Viu-Viu
+        let clicks = 0;
+        document.getElementById('logo').onclick = () => {
+            clicks++;
+            if (clicks === 5) {
+                document.body.classList.add('police-mode');
+                setTimeout(() => { document.body.classList.remove('police-mode'); clicks = 0; }, 4000);
+            }
+        };
+
+        // Пасхалка 2: Konami Code для Party Mode
+        let keySequence = [];
+        const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        document.addEventListener('keydown', (e) => {
+            keySequence.push(e.key);
+            keySequence = keySequence.slice(-10);
+            if (keySequence.join('') === konami.join('')) {
+                document.body.classList.toggle('party-mode');
+                alert('🌈 Liquid Party Mode Active!');
+            }
+        });
+    </script>
 </body>
 </html>
